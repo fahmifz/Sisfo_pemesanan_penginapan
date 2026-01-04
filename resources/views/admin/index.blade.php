@@ -72,15 +72,15 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-lg font-medium text-gray-600 mb-2">Total Pengguna</h3>
-                    <p class="text-4xl font-bold text-gray-900">0</p>
+                    <p class="text-4xl font-bold text-gray-900">{{ $totalPengguna }}</p>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-lg font-medium text-gray-600 mb-2">Total Penginapan</h3>
-                    <p class="text-4xl font-bold text-gray-900">0</p>
+                    <p class="text-4xl font-bold text-gray-900">{{ $totalPenginapan }}</p>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-lg font-medium text-gray-600 mb-2">Transaksi Selesai</h3>
-                    <p class="text-4xl font-bold text-gray-900">0</p>
+                    <p class="text-4xl font-bold text-gray-900">{{ $transaksiSelesai }}</p>
                 </div>
             </div>
 
@@ -98,29 +98,51 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
+                        @forelse ($transaksiTerbaru as $row)
                         <tr>
-                            <td class="px-6 py-4 text-sm font-medium text-gray-900">TR001</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">Debora</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">Penginapan deby</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">Rp.350.000</td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                                TR{{ str_pad($row->id, 3, '0', STR_PAD_LEFT) }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ $row->nama_pengguna }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ $row->nama_penginapan }}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                Rp {{ number_format($row->jumlah, 0, ',', '.') }}
+                            </td>
                             <td class="px-6 py-4">
-                                <span class="px-2 inline-flex text-xs font-semibold rounded-full bg-green-100 text-green-800">
-                                    Selesai
-                                </span>
+                                @if($row->status == 'verified')
+                                    <span class="px-2 inline-flex text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                        Selesai
+                                    </span>
+                                @else
+                                    <span class="px-2 inline-flex text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                        Pending
+                                    </span>
+                                @endif
                             </td>
                         </tr>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+                                Belum ada transaksi
+                            </td>
+                        </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <div class="mt-6 flex justify-end space-x-3">
+            {{-- <div class="mt-6 flex justify-end space-x-3">
                 <button class="bg-green-500 text-white px-4 py-2 rounded-md shadow hover:bg-green-600">
                     Tambah
                 </button>
                 <button class="bg-gray-600 text-white px-4 py-2 rounded-md shadow hover:bg-gray-700">
                     Cetak
                 </button>
-            </div>
+            </div> --}}
 
         </main>
     </div>

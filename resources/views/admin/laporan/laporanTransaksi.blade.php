@@ -112,12 +112,13 @@
                                 TR{{ str_pad($row->id, 3, '0', STR_PAD_LEFT) }}
                             </td>
                             <td class="px-6 py-4 text-sm">{{ $row->nama_pengguna }}</td>
-                            <td class="px-6 py-4 text-sm">{{ $row->penginapan }}</td>
+                            <td class="px-6 py-4 text-sm">{{ $row->nama_penginapan }}</td>
+
                             <td class="px-6 py-4 text-sm">
-                                Rp {{ number_format($row->jumlah, 0, ',', '.') }}
+                                Rp {{ number_format($row->total_bayar, 0, ',', '.') }}
                             </td>
                             <td class="px-6 py-4 text-sm">
-                                {{ $row->created_at->format('d M Y') }} - {{ ucfirst($row->status) }}
+                                {{ \Carbon\Carbon::parse($row->created_at)->format('d M Y') }} - {{ ucfirst($row->status) }}
                             </td>
                         </tr>
                     @empty

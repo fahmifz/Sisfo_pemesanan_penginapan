@@ -50,8 +50,33 @@ class MenuController extends Controller
     // =========================
     public function adminDashboard()
     {
-        return view('admin/index');
+        $totalPengguna = DB::table('data_user')->count();
+        $totalPenginapan = DB::table('penginapan')->count();
+        $transaksiSelesai = DB::table('pembayaran')
+            ->where('status', 'verified')
+            ->count();
+
+        $transaksiTerbaru = DB::table('pembayaran')
+            ->join('penginapan', 'pembayaran.penginapan_id', '=', 'penginapan.id')
+            ->select(
+                'pembayaran.id',
+                'pembayaran.nama_pengguna',
+                'penginapan.nama_penginapan',
+                'pembayaran.jumlah',
+                'pembayaran.status'
+            )
+            ->orderBy('pembayaran.created_at', 'desc')
+            ->limit(5)
+            ->get();
+
+        return view('admin.index', compact(
+            'totalPengguna',
+            'totalPenginapan',
+            'transaksiSelesai',
+            'transaksiTerbaru'
+        ));
     }
+
 
     public function kelolaPenginapan()
     {

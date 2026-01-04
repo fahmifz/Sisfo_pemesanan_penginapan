@@ -70,29 +70,27 @@
     </div>
 
     <!-- FORM ULASAN -->
-    <form action="/ulasan/simpan" method="POST" enctype="multipart/form-data">
-        @csrf
+    <form action="/user/ulasan/simpan" method="POST">
+    @csrf
 
-        <input type="hidden" name="penginapan_id" value="{{ $pesanan->penginapan_id }}">
+    <input type="hidden" name="penginapan_id" value="{{ $pesanan->penginapan_id }}">
+<p><b>Beri Penilaian:</b></p>
+<div class="rating">
+    <label><input type="radio" name="rating" value="1" required> ★</label><br>
+    <label><input type="radio" name="rating" value="2"> ★★</label><br>
+    <label><input type="radio" name="rating" value="3"> ★★★</label><br>
+    <label><input type="radio" name="rating" value="4"> ★★★★</label><br>
+    <label><input type="radio" name="rating" value="5"> ★★★★★</label>
+</div>
 
-        <p><b>Beri Penilaian:</b></p>
-        <div class="rating">
-            <label><input type="radio" name="rating" value="1"> ★</label><br>
-            <label><input type="radio" name="rating" value="2"> ★★</label><br>
-            <label><input type="radio" name="rating" value="3"> ★★★</label><br>
-            <label><input type="radio" name="rating" value="4"> ★★★★</label><br>
-            <label><input type="radio" name="rating" value="5"> ★★★★★</label>
-        </div>
+<p><b>Tulis Ulasan Anda</b></p>
+<textarea name="ulasan" required></textarea>
 
-        <p><b>Tulis Ulasan Anda</b></p>
-        <textarea name="ulasan" required></textarea>
+<br>
+<button type="submit">Kirim Ulasan</button>
 
-        <p><b>Upload Foto (opsional):</b></p>
-        <input type="file" name="foto">
+</form>
 
-        <br>
-        <button type="submit">Kirim Ulasan</button>
-    </form>
 
     <a href="/dashboard-user" class="back">Kembali ke Dashboard</a>
 

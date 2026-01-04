@@ -16,7 +16,7 @@ use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\PenginapanController as UserPenginapanController;
 use App\Http\Controllers\User\PembayaranController as UserPembayaranController;
 use App\Http\Controllers\User\PemesananController;
-use App\Http\Controllers\User\UlasanController;
+use App\Http\Controllers\User\UlasanController as UserUlasanController;
 
 
 Route::get('/', [MenuController::class, 'index']);
@@ -95,8 +95,8 @@ Route::middleware(['ceklogin', 'cekrole:user'])->group(function () {
     Route::get('/user/pembayaran', [UserPembayaranController::class, 'index']);
     Route::post('/user/pembayaran/simpan', [UserPembayaranController::class, 'simpan']);
 
-    Route::get('/ulasan', [ControllersUlasanController::class, 'index']);
-    Route::post('/ulasan/simpan', [UlasanController::class, 'simpan']);
+    Route::get('/user/Ulasan', [UserUlasanController::class, 'index']);
+    Route::post('/user/ulasan/simpan', [UserUlasanController::class, 'simpan']);
 
     // Route::get('/Users/dashboard', [MenuController::class, 'dashboardUser']);
     // Route::get('/penginapan', [PenginapanController::class, 'index']);

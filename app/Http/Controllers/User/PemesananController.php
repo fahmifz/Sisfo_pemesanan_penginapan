@@ -21,7 +21,6 @@ class PemesananController extends Controller
         ]);
     }
 
-    // simpan pemesanan
     public function simpan(Request $request)
     {
         $request->validate([
@@ -33,11 +32,16 @@ class PemesananController extends Controller
         $checkout = strtotime($request->tanggal_checkout);
         $jumlah_malam = ($checkout - $checkin) / 86400;
 
-        $harga_per_malam = 350000;
+        // 🔥 AMBIL DATA PENGINAPAN
+        $penginapan = DB::table('penginapan')
+            ->where('id', $request->penginapan_id)
+            ->first();
+
+        $harga_per_malam = $penginapan->harga_per_malam;
         $total_harga = $jumlah_malam * $harga_per_malam;
 
         DB::table('pemesanan')->insert([
-            'user_id' => session('id'), // ✅ FIX SESSION
+            'user_id' => session('id'),
             'penginapan_id' => $request->penginapan_id,
             'tanggal_checkin' => $request->tanggal_checkin,
             'tanggal_checkout' => $request->tanggal_checkout,
@@ -51,7 +55,7 @@ class PemesananController extends Controller
             . $request->penginapan_id 
             . '&jumlah=' . $total_harga
             . '&checkin=' . $request->tanggal_checkin
-);
-
+        );
     }
+
 }

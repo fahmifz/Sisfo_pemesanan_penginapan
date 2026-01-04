@@ -100,9 +100,9 @@
                 <p><b>Total:</b> Rp {{ number_format($pesanan->total_harga) }}</p>
                 <p><b>Status:</b> {{ $pesanan->status }}</p>
 
-                @if($pesanan->status == 'terverifikasi')
+                @if($pesanan->status == 'Terverifikasi')
                     <hr>
-                    <a href="/ulasan/{{ $pesanan->id }}">
+                    <a href="{{ url('/user/Ulasan') }}">
                         <button>Beri Ulasan</button>
                     </a>
                 @endif

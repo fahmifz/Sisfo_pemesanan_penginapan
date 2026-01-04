@@ -6,26 +6,28 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('pembayaran', function (Blueprint $table) {
-        $table->id();
-        $table->string('nama_pengguna');
-        $table->string('email');
-        $table->integer('jumlah');
-        $table->enum('status',['pending','verified'])->default('pending');
-        $table->timestamps();
-    });
+            $table->id();
+
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('penginapan_id');
+            $table->string('nama_pengguna');
+            $table->string('email');
+            $table->integer('jumlah');
+            $table->string('metode_pembayaran');
+            $table->string('nama_rekening');
+            $table->string('nomor_rekening');
+            $table->string('bukti_transfer');
+
+            $table->enum('status', ['pending','verified'])->default('pending');
+            $table->timestamps();
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('pembayarans');
+        Schema::dropIfExists('pembayaran');
     }
 };

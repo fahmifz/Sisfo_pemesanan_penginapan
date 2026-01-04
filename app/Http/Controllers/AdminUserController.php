@@ -16,7 +16,7 @@ class AdminUserController extends Controller
         $users = DB::table('data_user')->get();
         return view('admin.pengguna.DataUser', compact('users'));
     }
-
+    
     // =========================
     // FORM TAMBAH USER
     // =========================

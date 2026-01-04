@@ -10,6 +10,7 @@ class DashboardController extends Controller
 {
     public function index(request $request)
     {
+        
         $cari = $request->cari;
         $penginapan = DB::table('penginapan')->get();
 
@@ -24,6 +25,7 @@ class DashboardController extends Controller
             ->join('penginapan', 'pemesanan.penginapan_id', '=', 'penginapan.id')
             ->where('pemesanan.user_id', session('id'))
             ->select(
+                'pemesanan.id',
                 'penginapan.nama_penginapan',
                 'pemesanan.tanggal_checkin',
                 'pemesanan.total_harga',

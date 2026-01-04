@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('penginapan', function (Blueprint $table) {
@@ -18,15 +15,13 @@ return new class extends Migration
             $table->string('jenis');
             $table->integer('harga_per_malam');
             $table->integer('jumlah_kamar');
+            $table->string('foto')->nullable(); 
             $table->text('fasilitas')->nullable();
             $table->string('status')->default('tersedia');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('penginapan');
