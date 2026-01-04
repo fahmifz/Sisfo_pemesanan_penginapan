@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class CekLogin
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        // Jika belum login
+        if (!session()->has('login')) {
+            return redirect('/')->with('error', 'Silakan login terlebih dahulu!');
+        }
+
+        return $next($request);
+    }
+}

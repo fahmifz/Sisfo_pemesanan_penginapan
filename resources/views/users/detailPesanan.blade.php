@@ -1,37 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Detail Penginapan</title>
 </head>
 <body>
-    {{-- detail-penginapan.blade.php --}}
 
-<div style="width: 600px; margin: auto; padding: 20px;">
-    <h3>Detail penginapan</h3>
+<h3>Detail Penginapan</h3>
 
-    <div style="width: 300px; height: 200px; background-color: #eee; border: 1px solid #ccc; text-align: center; line-height: 200px; margin-bottom: 15px;">
-        [Gambar Penginapan]
-    </div>
+<p><b>Nama:</b> {{ $penginapan->nama_penginapan }}</p>
+<p><b>Alamat:</b> {{ $penginapan->alamat }}</p>
+<p><b>Harga / Malam:</b> Rp {{ number_format($penginapan->harga_per_malam) }}</p>
 
-    <h4>penginapan deby</h4>
-    <p>Lokasi : Jl Dirgantara No.24</p>
-    <p>Penginapan deby menawarkan kamar bersih,nyaman,dan terjangkau dengan fasillitas Wifi gratis,AC,dan Sarapan.</p>
+<hr>
 
-    <p><b>Fasilitas :</b></p>
-    <ul>
-        <li>Wifi gratis</li>
-        <li>AC & TV</li>
-        <li>Kamar mandi dalam</li>
-        <li>Parkir luas</li>
-    </ul>
+<h4>Form Pemesanan</h4>
 
-    <p><b>Harga : Rp. 350.000/Malam</b></p>
-    <div style="margin-top: 10px;">
-        <a href="/Users/dashboard">Kembali ke Daftar penginapan</a>
-    </div>
-</div>
+<form action="/pemesanan/store" method="POST">
+    @csrf
+
+    <!-- ID penginapan -->
+    <input type="hidden" name="penginapan_id" value="{{ $penginapan->id }}">
+
+    <label>Tanggal Check-in</label><br>
+    <input type="date" name="tanggal_checkin" required><br><br>
+
+    <label>Tanggal Check-out</label><br>
+    <input type="date" name="tanggal_checkout" required><br><br>
+
+    <label>Total Harga</label><br>
+    <input type="number" name="total_harga" required><br><br>
+
+    <button type="submit">Pesan Sekarang</button>
+</form>
+
+<br>
+<a href="/penginapan">⬅ Kembali</a>
+
 </body>
 </html>

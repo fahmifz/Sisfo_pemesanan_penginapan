@@ -1,74 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Pembayaran</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+        .container {
+            width: 600px;
+            margin: 40px auto;
+        }
+        h3 {
+            text-align: center;
+        }
+        .box {
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .row {
+            margin-bottom: 10px;
+        }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            border: 2px solid black;
+        }
+        button {
+            border: 2px solid black;
+            background: white;
+            padding: 6px 15px;
+            cursor: pointer;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+        a {
+            display: block;
+            margin-top: 10px;
+            color: black;
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-<div style="width: 600px; margin: auto; padding: 20px;">
 
-    <h3>Form Pemesanan Penginapann</h3>
+<div class="container">
 
-    <table style="margin-bottom: 20px;">
-        <tr>
-            <td style="vertical-align: top;">
-                <div style="width: 100px; height: 80px; border: 1px solid #000; background: #eee; text-align: center; line-height: 80px;">X</div>
-            </td>
-            <td style="vertical-align: top; padding-left: 15px;">
-                <b>Penginapan Deby</b>
-                <p>Lokasi : Jl Dirgantara No.24</p>
-                <p>Harga : Rp. 350.000/Malam</p>
-            </td>
-        </tr>
-    </table>
+    <h3>Ringkasan Pemesanan</h3>
 
-    <form action="/Users/Pembayaran" method="POST">
+    <form action="/user/pembayaran/simpan" method="POST" enctype="multipart/form-data">
         @csrf
-        <table style="width: 100%; border-spacing: 10px;">
-            <tr>
-                <td colspan="2">
-                    <label for="nama">Nama Lengkap</label><br>
-                    <input type="text" id="nama" name="nama" style="width: 95%;">
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <label for="email">Email</label><br>
-                    <input type="email" id="email" name="email" style="width: 95%;">
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 50%;">
-                    <label for="telepon">No.Telepon</label><br>
-                    <input type="text" id="telepon" name="telepon" style="width: 80%;"> <span>&#128197;</span>
-                </td>
-                <td style="width: 50%;">
-                    <label for="check_out">Check-out</label><br>
-                    <input type="text" id="check_out" name="check_out" style="width: 80%;"> <span>&#128197;</span>
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 50%;">
-                    <label for="tamu">Jumlah tamu</label><br>
-                    <input type="text" id="tamu" name="tamu" style="width: 90%;">
-                </td>
-                <td style="width: 50%;">
-                    <b>Total sewa</b><br>
-                    Rp. 700.000 (2 malam)
-                </td>
-            </tr>
-        </table>
 
-        <div style="margin-top: 20px;">
-            <button type="submit">Lanjut ke pembayaran</button>
+        <!-- RINGKASAN -->
+        <div class="box">
+            <p><b>{{ $penginapan->nama_penginapan }}</b></p>
+            <p>Lokasi : {{ $penginapan->alamat }}</p>
+            <p>Check-in : {{ $checkin }}</p>
+            <p>Total : Rp {{ number_format($jumlah) }}</p>
         </div>
+
+        <b>Metode Pembayaran</b><br>
+        <label>
+            <input type="radio" name="metode_pembayaran" value="Transfer Bank" required>
+            Transfer Bank
+        </label><br>
+        <label>
+            <input type="radio" name="metode_pembayaran" value="Kartu Kredit/Debit">
+            Kartu Kredit / Debit
+        </label><br>
+        <label>
+            <input type="radio" name="metode_pembayaran" value="E-Wallet">
+            E-Wallet
+        </label>
+
+        <p>
+            <label>Nama Pemilik Rekening</label><br>
+            <input type="text" name="nama_rekening" required>
+        </p>
+
+        <p>
+            <label>Nomor Rekening</label><br>
+            <input type="text" name="nomor_rekening" required>
+        </p>
+
+        <p>
+            <label>Upload Bukti Transfer</label><br>
+            <input type="file" name="bukti_transfer" required>
+        </p>
+
+        <!-- DATA LAIN -->
+        <input type="hidden" name="penginapan_id" value="{{ $penginapan->id }}">
+        <input type="hidden" name="nama_pengguna" value="{{ session('nama') }}">
+        <input type="hidden" name="email" value="{{ session('email') }}">
+        <input type="hidden" name="jumlah" value="{{ $jumlah }}">
+
+        <button type="submit">Konfirmasi Pembayaran</button>
     </form>
-    
-    <div style="margin-top: 10px;">
-        <a href="/Users/detail">Kembali ke detail penginapan</a>
-    </div>
+
+
 </div>
+
 </body>
 </html>

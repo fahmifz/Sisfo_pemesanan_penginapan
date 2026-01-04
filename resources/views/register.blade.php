@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
 </head>
 <body>
@@ -11,9 +10,21 @@
     
     <h3>Daftar akun baru</h3>
 
-    <form action="Admin/dashboard" method="POST">
-    {{-- <form action="Users/dashboard" method="POST"> --}}
-        @csrf
+    {{-- PESAN ERROR & SUCCESS --}}
+    @if (session('error'))
+        <div style="color:red; margin-bottom:10px;">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div style="color:green; margin-bottom:10px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <form action="/register" method="POST">
+    @csrf
         <table style="margin-left: auto; margin-right: auto; border-spacing: 0 10px;">
             <tr>
                 <td style="text-align: left; padding-right: 15px;">

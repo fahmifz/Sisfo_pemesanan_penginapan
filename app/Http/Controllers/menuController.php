@@ -3,70 +3,123 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
-class menuController extends Controller
+class MenuController extends Controller
 {
-    // login & regist
-    public function index(){
+    // =========================
+    // LOGIN & LOGOUT
+    // =========================
+    public function index()
+    {
         return view('login');
     }
-    public function register(){
-        return view('register');
-    }
-    public function backLogin(){
-        return view('/');
+
+    public function login(Request $request)
+    {
+        $role = $request->role;
+
+        if ($role == 'Admin') {
+            session([
+                'login' => true,
+                'role'  => 'admin'
+            ]);
+            return redirect('/Admin/dashboard');
+        }
+
+        if ($role == 'User') {
+            session([
+                'login' => true,
+                'role'  => 'user'
+            ]);
+            return redirect('/Users/dashboard');
+        }
+
+        return back()->with('error', 'Role tidak valid');
     }
 
-    // Admin Role
-    public function adminDashboard(){
+
+    public function loginout()
+    {
+        session()->flush();
+        return redirect('/')->with('success','Berhasil logout');
+    }
+
+    // =========================
+    // ADMIN ROLE
+    // =========================
+    public function adminDashboard()
+    {
         return view('admin/index');
     }
-    public function kelolaPenginapan(){
-        return view('admin/penginapan/dataPenginapan');
+
+    public function kelolaPenginapan()
+    {
+        $penginapan = DB::table('penginapan')->get();
+        return view('admin/penginapan/dataPenginapan', compact('penginapan'));
     }
-    public function kelolaPembayaran(){
+    
+
+    public function kelolaPembayaran()
+    {
         return view('admin/pembayaran/dataPembayaran');
     }
-    public function kelolaPengguna(){
-        return view('admin/pengguna/dataUser');
-    }
-    public function laporan(){
+
+    // public function kelolaPengguna()
+    // {
+    //     return view('admin/pengguna/dataUser');
+    // }
+
+    public function laporan()
+    {
         return view('admin/laporan/laporanTransaksi');
     }
 
+    // =========================
+    // USER ROLE
+    // =========================
+    // public function dashboardUser()
+    // {
+    //     return view('users/index');
+    // }
 
+    // public function detail()
+    // {
+    //     return view('users/detail');
+    // }
 
-    // Users Role
-    public function dashboardUser(){
-        return view('users/index');
-    }
-    public function detail(){
-        return view('users/detail');
-    }
-    public function ulasan(){
+    public function ulasan()
+    {
         return view('users/ulasan');
     }
-    public function pesanan(){
-        return view('users/pemesanan');
-    }
-    public function kirimPesanan(){
+
+    // public function pesanan()
+    // {
+    //     return view('users/pemesanan');
+    // }
+
+    public function kirimPesanan()
+    {
         return view('users/pembayaran');
     }
-    public function detailPesanan(){
+
+    public function detailPesanan()
+    {
         return view('users/detailPesanan');
     }
-    public function pembayaran(){
-        return view('users/pembayaran');
-    }
-    public function kirimPembayaran(){
+
+    public function kirimPembayaran()
+    {
         return view('users/payment');
     }
-    public function status(){
+
+    public function status()
+    {
         return view('users/status');
     }
-    public function cancel(){
+
+    public function cancel()
+    {
         return view('users/cancel');
     }
-
-
 }

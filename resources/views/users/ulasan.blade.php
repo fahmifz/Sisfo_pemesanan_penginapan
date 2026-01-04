@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Ulasan Penginapan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .bintang {
+            color: gold;
+            font-size: 22px;
+        }
+    </style>
 </head>
 <body>
     {{-- ulasan-penginapan.blade.php --}}
 
 <div style="width: 500px; margin: auto; padding: 20px;">
 
-    <h3>Ulasan penginapan</h3>
+    <h3>Ulasan Penginapan</h3>
 
     <h4>Info Penginapan</h4>
     <div style="border: 1px solid #000; padding: 10px; width: 300px; margin-bottom: 20px;">
-        <b>Nama :</b> Penginapan deby<br>
-        <b>Alamat :</b> Jl Dirgantara No.24<br>
+        <b>Nama :</b> Penginapan Deby<br>
+        <b>Alamat :</b> Jl. Dirgantara No.24<br>
         <b>Check-in :</b> 12 November 2025<br>
-        <b>Total :</b> Rp.700.000
+        <b>Total :</b> Rp 700.000
     </div>
 
     <form action="" method="POST">
         @csrf
         <div>
-            <b>Beri Penilaian :</b> &#9733;&#9733;&#9733;&#9733;&#9734;
+            <b>Beri Penilaian :</b>
+            <span class="bintang">&#9733;&#9733;&#9733;&#9733;</span>
         </div>
         
         <div style="margin-top: 15px;">
@@ -34,7 +44,7 @@
 
         <div style="margin-top: 15px;">
             <label>Upload Foto (opsional):</label>
-            <button type="button">upload</button>
+            <button type="button">Upload</button>
         </div>
 
         <div style="margin-top: 20px;">
